@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sports.controller.PerformanceController"
+            prefHeight="500.0" prefWidth="700.0">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Performance Tracking" style="-fx-font-size: 18px;"/>
+        </HBox>
+    </top>
+    <center>
+        <SplitPane dividerPositions="0.7" orientation="VERTICAL">
+            <TableView fx:id="performanceTable" editable="true">
+                <columns>
+                    <TableColumn fx:id="playerIDColumn" text="Player ID" prefWidth="80"/>
+                    <TableColumn fx:id="matchesColumn" text="Matches" prefWidth="70"/>
+                    <TableColumn fx:id="inningsColumn" text="Innings" prefWidth="70"/>
+                    <TableColumn fx:id="runsColumn" text="Runs" prefWidth="70"/>
+                    <TableColumn fx:id="wicketsColumn" text="Wickets" prefWidth="70"/>
+                    <TableColumn fx:id="battingAvgColumn" text="Batting Avg" prefWidth="90"/>
+                    <TableColumn fx:id="bowlingAvgColumn" text="Bowling Avg" prefWidth="90"/>
+                    <TableColumn fx:id="economyColumn" text="Economy" prefWidth="80"/>
+                    <TableColumn fx:id="battingSRColumn" text="Batting SR" prefWidth="80"/>
+                    <TableColumn fx:id="bowlingSRColumn" text="Bowling SR" prefWidth="80"/>
+                </columns>
+            </TableView>
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Player ID:" prefWidth="80"/>
+                    <TextField fx:id="playerIDField" prefWidth="150" promptText="Player ID"/>
+                    
+                    <Label text="Matches:" prefWidth="70"/>
+                    <TextField fx:id="matchesField" prefWidth="100" promptText="Matches"/>
+                    
+                    <Label text="Innings:" prefWidth="70"/>
+                    <TextField fx:id="inningsField" prefWidth="100" promptText="Innings"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Runs:" prefWidth="80"/>
+                    <TextField fx:id="runsField" prefWidth="150" promptText="Runs"/>
+                    
+                    <Label text="Wickets:" prefWidth="70"/>
+                    <TextField fx:id="wicketsField" prefWidth="100" promptText="Wickets"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Batting Avg:" prefWidth="80"/>
+                    <TextField fx:id="battingAvgField" prefWidth="150" promptText="Batting Average"/>
+                    
+                    <Label text="Bowling Avg:" prefWidth="70"/>
+                    <TextField fx:id="bowlingAvgField" prefWidth="100" promptText="Bowling Average"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Economy:" prefWidth="80"/>
+                    <TextField fx:id="economyField" prefWidth="150" promptText="Economy Rate"/>
+                    
+                    <Label text="Batting SR:" prefWidth="70"/>
+                    <TextField fx:id="battingSRField" prefWidth="100" promptText="Batting Strike Rate"/>
+                    
+                    <Label text="Bowling SR:" prefWidth="70"/>
+                    <TextField fx:id="bowlingSRField" prefWidth="100" promptText="Bowling Strike Rate"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Notes:" prefWidth="70"/>
+                    <TextField fx:id="notesField" prefWidth="400" promptText="Notes"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Button text="Clear" onAction="#handleClear" prefWidth="80"/>
+                    <Button text="Delete" onAction="#handleDelete" prefWidth="80"/>
+                    <Button text="Update" onAction="#handleUpdate" prefWidth="80"/>
+                    <Button text="Add" onAction="#handleAdd" prefWidth="80"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <ComboBox fx:id="filterComboBox" promptText="Filter by..." prefWidth="150"/>
+            <TextField fx:id="searchField" promptText="Search..." prefWidth="200"/>
+            <Button text="Search" onAction="#handleSearch" prefWidth="80">
+                <HBox.margin>
+                    <Insets left="10"/>
+                </HBox.margin>
+            </Button>
+            
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                <Button text="Player History" onAction="#handlePlayerHistory" prefWidth="150"/>
+            </HBox>
+        </HBox>
+    </bottom>
+</BorderPane>

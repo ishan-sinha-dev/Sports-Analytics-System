@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sports.controller.AnalystController"
+            prefHeight="600.0" prefWidth="800.0">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Analyst Management" style="-fx-font-size: 18px;"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <!-- Input Form -->
+            <GridPane hgap="10" vgap="10">
+                <padding>
+                    <Insets bottom="10"/>
+                </padding>
+                
+                <Label text="Select User:" 
+                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="userComboBox" promptText="Select a user"
+                         prefWidth="200"
+                         GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                
+                <Label text="Area of Expertise:" 
+                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="areaOfExpertiseField" promptText="Enter area of expertise"
+                          prefWidth="200"
+                          GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                
+                <!-- Buttons -->
+                <HBox spacing="10" alignment="CENTER_LEFT"
+                      GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <Button fx:id="addButton" text="Add" 
+                            onAction="#handleAddButton"
+                            prefWidth="80"/>
+                    <Button fx:id="updateButton" text="Update" 
+                            onAction="#handleUpdateButton"
+                            prefWidth="80" disable="true"/>
+                    <Button fx:id="deleteButton" text="Delete" 
+                            onAction="#handleDeleteButton"
+                            prefWidth="80" disable="true"/>
+                    <Button fx:id="clearButton" text="Clear" 
+                            onAction="#handleClearButton"
+                            prefWidth="80"/>
+                </HBox>
+            </GridPane>
+            
+            <!-- Table -->
+            <TableView fx:id="analystTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="userIdColumn" text="User ID">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="userID"/>
+                        </cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="areaOfExpertiseColumn" text="Area of Expertise">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="areaOfExpertise"/>
+                        </cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane> 

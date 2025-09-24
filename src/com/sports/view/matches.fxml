@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sports.controller.MatchController"
+            prefHeight="500.0" prefWidth="700.0">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Match Management" style="-fx-font-size: 18px;"/>
+        </HBox>
+    </top>
+    <center>
+        <SplitPane dividerPositions="0.7" orientation="VERTICAL">
+            <TableView fx:id="matchTable" editable="true">
+                <columns>
+                    <TableColumn fx:id="matchIDColumn" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="tournamentIDColumn" text="Tournament" prefWidth="120"/>
+                    <TableColumn fx:id="team1IDColumn" text="Team 1" prefWidth="100"/>
+                    <TableColumn fx:id="team2IDColumn" text="Team 2" prefWidth="100"/>
+                    <TableColumn fx:id="dateColumn" text="Date" prefWidth="100"/>
+                    <TableColumn fx:id="scoreColumn" text="Score" prefWidth="100"/>
+                    <TableColumn fx:id="resultColumn" text="Result" prefWidth="80"/>
+                </columns>
+            </TableView>
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="ID:" prefWidth="70"/>
+                    <TextField fx:id="matchIDField" prefWidth="100" promptText="Match ID"/>
+                    
+                    <Label text="Tournament:" prefWidth="70"/>
+                    <TextField fx:id="tournamentIDField" prefWidth="200" promptText="Tournament ID"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Team 1:" prefWidth="70"/>
+                    <TextField fx:id="team1IDField" prefWidth="200" promptText="Team 1 ID"/>
+                    
+                    <Label text="Team 2:" prefWidth="70"/>
+                    <TextField fx:id="team2IDField" prefWidth="200" promptText="Team 2 ID"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Date:" prefWidth="70"/>
+                    <TextField fx:id="dateField" prefWidth="200" promptText="YYYY-MM-DD"/>
+                    
+                    <Label text="Score:" prefWidth="70"/>
+                    <TextField fx:id="scoreField" prefWidth="200" promptText="Score"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Result:" prefWidth="70"/>
+                    <TextField fx:id="resultField" prefWidth="200" promptText="Result"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Button text="Clear" onAction="#handleClear" prefWidth="80"/>
+                    <Button text="Delete" onAction="#handleDelete" prefWidth="80"/>
+                    <Button text="Update" onAction="#handleUpdate" prefWidth="80"/>
+                    <Button text="Add" onAction="#handleAdd" prefWidth="80"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <TextField fx:id="searchField" promptText="Search matches..." prefWidth="200"/>
+            <Button text="Search" onAction="#handleSearch" prefWidth="80">
+                <HBox.margin>
+                    <Insets left="10"/>
+                </HBox.margin>
+            </Button>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sports.controller.AchievementController"
+            prefHeight="500.0" prefWidth="700.0">
+
+    <top>
+        <VBox spacing="5">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="10" right="10" bottom="0" left="10"/>
+                </padding>
+                <Label text="Achievements Tracking" style="-fx-font-size: 18px;"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="0" right="10" bottom="10" left="10"/>
+                </padding>
+                <Label text="Search Player ID:"/>
+                <TextField fx:id="searchPlayerIDField" promptText="Enter Player ID" prefWidth="100"/>
+                <Button text="Search" onAction="#handleSearchAchievement"/>
+                <Button text="Show All" onAction="#loadAchievements"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.7" orientation="VERTICAL">
+            <TableView fx:id="achievementTable" editable="true">
+                <columns>
+                    <TableColumn fx:id="playerIDColumn" text="Player ID" prefWidth="80"/>
+                    <TableColumn fx:id="teamIDColumn" text="Team ID" prefWidth="80"/>
+                    <TableColumn fx:id="dateColumn" text="Date" prefWidth="100"/>
+                    <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="200"/>
+                    <TableColumn fx:id="noOfAchievementsColumn" text="No. of Achievements" prefWidth="120"/>
+                </columns>
+            </TableView>
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Player ID:" prefWidth="70"/>
+                    <TextField fx:id="playerIDField" prefWidth="100" promptText="Player ID"/>
+                    <Label text="Team ID:" prefWidth="70"/>
+                    <TextField fx:id="teamIDField" prefWidth="100" promptText="Team ID"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Date:" prefWidth="70"/>
+                    <DatePicker fx:id="datePicker" prefWidth="200" promptText="Achievement Date"/>
+                    <Label text="No. of Achievements:" prefWidth="70"/>
+                    <TextField fx:id="noOfAchievementsField" prefWidth="100" promptText="Number"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Description:" prefWidth="70"/>
+                    <TextField fx:id="descriptionField" prefWidth="400" promptText="Description"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Button text="Clear" onAction="#handleClearFields" prefWidth="80"/>
+                    <Button text="Delete" onAction="#handleDeleteAchievement" prefWidth="80"/>
+                    <Button text="Update" onAction="#handleUpdateAchievement" prefWidth="80"/>
+                    <Button text="Add" onAction="#handleAddAchievement" prefWidth="80"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>

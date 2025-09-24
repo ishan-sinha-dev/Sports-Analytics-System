@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sports.controller.TeamController"
+            prefHeight="500.0" prefWidth="700.0">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Team Management" style="-fx-font-size: 18px;"/>
+        </HBox>
+    </top>
+    <center>
+        <SplitPane dividerPositions="0.7" orientation="VERTICAL">
+            <TableView fx:id="teamTable" editable="true">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="nameColumn" text="Name" prefWidth="150"/>
+                    <TableColumn fx:id="squadSizeColumn" text="Squad Size" prefWidth="100"/>
+                    <TableColumn fx:id="ownerColumn" text="Owner" prefWidth="150"/>
+                </columns>
+            </TableView>
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="ID:" prefWidth="70"/>
+                    <TextField fx:id="idField" prefWidth="100" promptText="Team ID"/>
+                    
+                    <Label text="Name:" prefWidth="70"/>
+                    <TextField fx:id="nameField" prefWidth="200" promptText="Team Name"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Squad Size:" prefWidth="70"/>
+                    <TextField fx:id="squadSizeField" prefWidth="100" promptText="Squad Size"/>
+                    
+                    <Label text="Owner:" prefWidth="70"/>
+                    <TextField fx:id="ownerField" prefWidth="200" promptText="Owner Name"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Button text="Clear" onAction="#handleClear" prefWidth="80"/>
+                    <Button text="Delete" onAction="#handleDelete" prefWidth="80"/>
+                    <Button text="Update" onAction="#handleUpdate" prefWidth="80"/>
+                    <Button text="Add" onAction="#handleAdd" prefWidth="80"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <TextField fx:id="searchField" promptText="Search by name..." prefWidth="200"/>
+            <Button text="Search" onAction="#handleSearch" prefWidth="80">
+                <HBox.margin>
+                    <Insets left="10"/>
+                </HBox.margin>
+            </Button>
+        </HBox>
+    </bottom>
+</BorderPane>

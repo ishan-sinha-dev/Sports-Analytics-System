@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sports.controller.MainController"
+            prefHeight="600.0" prefWidth="800.0">
+    <top>
+        <MenuBar>
+            <Menu text="User">
+                <MenuItem text="Logout and Exit" onAction="#handleExit"/>
+            </Menu>
+            <Menu text="Data">
+                <MenuItem text="Players" onAction="#showPlayers"/>
+                <MenuItem text="Teams" onAction="#showTeams"/>
+                <MenuItem text="Tournaments" onAction="#showTournaments"/>
+                <MenuItem text="Matches" onAction="#showMatches"/>
+                <MenuItem text="Performances" onAction="#showPerformances"/>
+            </Menu>
+            <Menu text="Help">
+                <MenuItem text="About" onAction="#showAbout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <TabPane fx:id="mainTabPane">
+            <Tab text="Dashboard" closable="false">
+                <BorderPane>
+                    <center>
+                        <VBox spacing="20" alignment="CENTER">
+                            <Label text="Sports Analytics System" style="-fx-font-size: 24px;"/>
+                            <Label text="Welcome to the Sports Analytics Dashboard"/>
+                            <HBox spacing="20" alignment="CENTER">
+                                <Button text="Players" onAction="#showPlayers" prefWidth="120"/>
+                                <Button text="Teams" onAction="#showTeams" prefWidth="120"/>
+                                <Button text="Tournaments" onAction="#showTournaments" prefWidth="120"/>
+                            </HBox>
+                            <HBox spacing="20" alignment="CENTER">
+                                <Button text="Matches" onAction="#showMatches" prefWidth="120"/>
+                                <Button text="Performances" onAction="#showPerformances" prefWidth="120"/>
+                            </HBox>
+                            <HBox spacing="20" alignment="CENTER">
+                                <Button text="Achievements" onAction="#showAchievements" prefWidth="120"/>
+                            </HBox>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+            <Label text="Sports Analytics System - DBMS Project"/>
+        </HBox>
+    </bottom>
+</BorderPane>
